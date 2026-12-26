@@ -557,6 +557,11 @@ $("#print").onclick = () => window.print();
   const ns = []; while (w.nextNode()) ns.push(w.currentNode);
   ns.forEach(n => { const v = nb(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; });
 })();
+/* Mode annexe : ?annexe dans l'adresse, pour joindre la carte à un rapport */
+if (/[?&]annexe\b/.test(location.search)) {
+  document.querySelectorAll(".cta, footer p:first-child").forEach(el => el.remove());
+  document.title = "Carte de structure";
+}
 renderAll();
 </script>
 </body>
