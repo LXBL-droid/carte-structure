@@ -11,31 +11,43 @@
 :root{--paper:#F3EFE9;--sheet:#FBF9F6;--ink:#2B2622;--taupe:#7C7065;--line:#DDD5CA;--brass:#9C7A34;--serif:"Source Serif 4",Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.55;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.wrap{max-width:980px;margin:0 auto;padding:40px 24px 32px}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 24px 32px}
 h1{font-size:clamp(30px,4.6vw,42px);line-height:1.1;margin:0 0 14px}
 h2{font-size:24px;margin:0 0 6px}
+h3{margin:22px 0 6px}
+h4{font-size:17px;margin:18px 0 4px}
 .lede{color:var(--taupe);font-size:18px;margin:0 0 8px}
 .how{font-size:15px;color:var(--taupe);margin:0 0 22px}
 .card{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin:0 0 18px}
 .tablewrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+table.chap{min-width:920px}
+table.pers{min-width:640px}
+table.pers td:nth-child(1){width:25%}
+table.pers td:nth-child(2){width:160px}
+table.liens td:nth-child(2){width:38%}
+table.liens{min-width:600px}
 th{font-weight:600;text-align:left;color:var(--taupe);font-size:13.5px;padding:6px 6px;border-bottom:1px solid var(--line)}
 td{padding:4px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
 td.num{width:36px;color:var(--taupe);text-align:center}
 input[type=text],input[type=number],select{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:4px;padding:5px 7px;background:#fff;color:var(--ink)}
 input[type=number]{max-width:110px}
 select{max-width:90px}
+select.role{max-width:150px}
+select.who{max-width:200px}
 .del{font:inherit;border:0;background:none;color:#9A4A3A;cursor:pointer;font-size:18px}
 .btn{font:inherit;font-size:15.5px;border-radius:4px;padding:8px 15px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .hint{font-size:14px;color:var(--taupe);margin:8px 0 0}
+.opt{font-size:13px;font-weight:400;color:var(--taupe);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:3px}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .chart{width:100%;overflow-x:auto}
 .chart svg{display:block}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--taupe);margin:6px 0 0}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:2px}
+.legend i.pov{background:#fff;border:2px solid var(--ink)}
 .obs{margin:0;padding-left:20px}
 .obs li{margin:0 0 8px}
 .note{font-size:15px;color:var(--taupe)}
@@ -45,29 +57,55 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--taupe)}
 footer a{color:var(--brass)}
 .copy{font-size:12.5px}
-@media print{.noprint{display:none!important}body{background:#fff}.card{border:0;padding:0}.cta{background:#fff;color:#000;border:1px solid #000}.cta p,.cta a{color:#000}}
+@media print{.noprint{display:none!important}body{background:#fff}.card{border:0;padding:0}.cta{background:#fff;color:#000;border:1px solid #000}.cta p,.cta a{color:#000}.blk{break-inside:avoid}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <h1>La carte de structure de votre manuscrit</h1>
-  <p class="lede">Décrivez chaque chapitre en une ligne : l'outil montre en trois graphiques comment votre livre est construit, et relève ce qui mérite un second regard.</p>
-  <p class="how">Comptez une demi-heure pour un roman. La carte ne juge rien : elle fait voir la longueur des chapitres, la place des points de vue et la courbe de la tension, telles que vous les percevez. Vos données restent dans votre navigateur ; rien n'est transmis.</p>
+  <p class="lede">Décrivez chaque chapitre en une ligne, et vos personnages si vous le souhaitez : l'outil montre en graphiques comment votre livre est construit, et relève ce qui mérite un second regard.</p>
+  <p class="how">Comptez une demi-heure pour les chapitres d'un roman, un quart d'heure de plus pour les personnages. La carte ne juge rien : elle fait voir la longueur des chapitres, la place des points de vue et des personnages, leurs liens et la courbe de la tension, tels que vous les percevez. Vos données restent dans votre navigateur ; rien n'est transmis.</p>
 </header>
 
-<section class="card noprint" id="saisie">
+<div id="saisie" class="noprint">
+<section class="card">
   <h2>Vos chapitres</h2>
-  <p class="note">Une ligne par chapitre. La longueur peut être en mots ou en pages, du moment que vous gardez la même unité. La tension est votre estimation, de 1 (calme) à 5 (très forte).</p>
+  <p class="note">Une ligne par chapitre. La longueur peut être en mots ou en pages, du moment que vous gardez la même unité. La tension est votre estimation, de 1 (calme) à 5 (très forte). La colonne « Personnages présents », facultative, se remplit avec les noms de votre liste de personnages, séparés par des virgules ; le personnage du point de vue est compté automatiquement.</p>
   <div class="tablewrap">
-    <table>
-      <thead><tr><th>N°</th><th>Titre ou repère</th><th>Longueur</th><th>Point de vue</th><th>Événement principal, en une phrase</th><th>Tension</th><th></th></tr></thead>
+    <table class="chap">
+      <thead><tr><th>N°</th><th>Titre ou repère</th><th>Longueur</th><th>Point de vue</th><th>Événement principal, en une phrase</th><th>Personnages présents</th><th>Tension</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
   <datalist id="pdv"></datalist>
-  <div class="btns">
-    <button class="btn" type="button" id="add">Ajouter un chapitre</button>
+  <div class="btns"><button class="btn ghost" type="button" id="add">Ajouter un chapitre</button></div>
+</section>
+
+<section class="card">
+  <h2>Vos personnages<span class="opt">facultatif</span></h2>
+  <p class="note">Les personnages qui comptent pour le récit, avec leur rôle et, si vous le pouvez, une phrase qui dit qui ils sont pour l'histoire. Inutile d'y faire figurer chaque passant.</p>
+  <div class="tablewrap">
+    <table class="pers">
+      <thead><tr><th>Nom</th><th>Rôle</th><th>Le personnage en une phrase</th><th></th></tr></thead>
+      <tbody id="prows"></tbody>
+    </table>
+  </div>
+  <div class="btns"><button class="btn ghost" type="button" id="padd">Ajouter un personnage</button></div>
+
+  <h4>Leurs liens</h4>
+  <p class="note">Les liens qui comptent pour le récit, en quelques mots : mère, rival, ami d'enfance, mentor. Un lien par ligne.</p>
+  <div class="tablewrap">
+    <table class="liens">
+      <thead><tr><th>Personnage</th><th>Lien</th><th>avec</th><th></th></tr></thead>
+      <tbody id="lrows"></tbody>
+    </table>
+  </div>
+  <div class="btns"><button class="btn ghost" type="button" id="ladd">Ajouter un lien</button></div>
+</section>
+
+<section class="card">
+  <div class="btns" style="margin-top:0">
     <button class="btn ghost" type="button" id="example">Voir un exemple</button>
     <button class="btn ghost" type="button" id="clear">Tout effacer</button>
     <button class="btn ghost" type="button" id="exp">Enregistrer (fichier)</button>
@@ -77,18 +115,29 @@ footer a{color:var(--brass)}
   <p class="hint">Votre saisie est conservée dans ce navigateur. Pour la garder ailleurs ou la reprendre sur un autre appareil, enregistrez-la dans un fichier.</p>
   <div class="btns"><button class="btn" type="button" id="draw">Dessiner la carte</button></div>
 </section>
+</div>
 
 <section id="carte" hidden>
   <div class="card">
     <h2>La construction de votre livre</h2>
     <p class="note" id="resume"></p>
-    <h3>La longueur des chapitres</h3>
-    <div class="chart" id="c-long"></div>
-    <h3>Les points de vue</h3>
+    <div class="blk"><h3>La longueur des chapitres</h3>
+    <div class="chart" id="c-long"></div></div>
+    <div class="blk"><h3>Les points de vue</h3>
     <div class="chart" id="c-pdv"></div>
-    <div class="legend" id="leg"></div>
-    <h3>La tension</h3>
-    <div class="chart" id="c-tens"></div>
+    <div class="legend" id="leg"></div></div>
+    <div class="blk"><h3>La tension</h3>
+    <div class="chart" id="c-tens"></div></div>
+  </div>
+  <div class="card" id="b-pers" hidden>
+    <h2>Les personnages</h2>
+    <div class="blk" id="b-pres"><h3>Leur présence, chapitre par chapitre</h3>
+    <div class="chart" id="c-pres"></div>
+    <div class="legend" id="leg-pres"></div></div>
+    <div class="blk" id="b-map"><h3>Leurs liens</h3>
+    <div class="chart" id="c-map"></div>
+    <div class="legend" id="leg-map"></div></div>
+    <p class="note" id="n-pers"></p>
   </div>
   <div class="card">
     <h2>Ce que montre la carte</h2>
@@ -110,15 +159,35 @@ footer a{color:var(--brass)}
 
 <script>
 const KEY = "carteStructure.v1";
+const KEYP = "carteStructure.personnages.v1";
 const COLORS = ["#9C7A34","#4F6B4A","#5B6B7C","#9A4A3A","#7C5C8C","#3E7C7C","#B08A3E","#6B6B6B"];
+const ROLES = [["protagoniste","Protagoniste","#4F6B4A"],["antagoniste","Antagoniste","#9A4A3A"],["principal","Principal","#5B6B7C"],["secondaire","Secondaire","#B08A3E"],["figurant","Figurant","#8A8178"]];
+const ROLE = Object.fromEntries(ROLES.map((r,i) => [r[0], {label:r[1], color:r[2], rank:i}]));
+const NOROLE = {label:"Rôle non précisé", color:"#A89F94", rank:5};
+const roleOf = p => ROLE[p.r] || NOROLE;
+const ROLEWORD = {protagoniste:"protagoniste", antagoniste:"antagoniste", principal:"personnage principal", secondaire:"personnage secondaire", figurant:"figurant"};
+const MAIN = ["protagoniste","antagoniste","principal"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let rows = [];
-try { rows = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) { rows = []; }
-if (!rows.length) rows = [blank(), blank(), blank()];
-function blank(){ return {t:"", l:"", p:"", e:"", s:""}; }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch(e){} }
+const nb = s => String(s).replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
+const norm = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+const uid = () => "p" + Math.random().toString(36).slice(2,9);
 
+function blank(){ return {t:"", l:"", p:"", e:"", c:"", s:""}; }
+function blankP(){ return {id:uid(), n:"", r:"", d:""}; }
+const cleanRow = r => ({t:r.t||"", l:r.l||"", p:r.p||"", e:r.e||"", c:r.c||"", s:r.s||""});
+const cleanP = p => ({id:p.id||uid(), n:p.n||"", r:p.r||"", d:p.d||""});
+
+let rows = [];
+try { rows = (JSON.parse(localStorage.getItem(KEY)) || []).map(cleanRow); } catch(e) { rows = []; }
+if (!rows.length) rows = [blank(), blank(), blank()];
+let P = {persos:[], liens:[]};
+try { const x = JSON.parse(localStorage.getItem(KEYP)); if (x && Array.isArray(x.persos)) P = {persos:x.persos.map(cleanP), liens:Array.isArray(x.liens) ? x.liens : []}; } catch(e) {}
+if (!P.persos.length) P.persos = [blankP(), blankP()];
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch(e){} }
+function saveP(){ try { localStorage.setItem(KEYP, JSON.stringify(P)); } catch(e){} }
+
+/* ---------- Saisie des chapitres ---------- */
 function renderRows(){
   $("#rows").innerHTML = rows.map((r,i) =>
     '<tr><td class="num">'+(i+1)+'</td>'+
@@ -126,6 +195,7 @@ function renderRows(){
     '<td><input type="number" min="0" data-i="'+i+'" data-k="l" value="'+esc(r.l)+'" aria-label="Longueur du chapitre '+(i+1)+'"></td>'+
     '<td><input type="text" list="pdv" data-i="'+i+'" data-k="p" value="'+esc(r.p)+'" aria-label="Point de vue du chapitre '+(i+1)+'"></td>'+
     '<td><input type="text" data-i="'+i+'" data-k="e" value="'+esc(r.e)+'" aria-label="Événement principal du chapitre '+(i+1)+'"></td>'+
+    '<td><input type="text" data-i="'+i+'" data-k="c" value="'+esc(r.c)+'" aria-label="Personnages présents dans le chapitre '+(i+1)+'"></td>'+
     '<td><select data-i="'+i+'" data-k="s" aria-label="Tension du chapitre '+(i+1)+'"><option value=""></option>'+[1,2,3,4,5].map(n=>'<option'+(String(r.s)===String(n)?' selected':'')+'>'+n+'</option>').join("")+'</select></td>'+
     '<td><button class="del" type="button" data-del="'+i+'" title="Supprimer ce chapitre" aria-label="Supprimer le chapitre '+(i+1)+'">×</button></td></tr>').join("");
   document.querySelectorAll("#rows [data-k]").forEach(el => el.addEventListener("input", () => { rows[+el.dataset.i][el.dataset.k] = el.value; save(); updatePdv(); }));
@@ -133,47 +203,207 @@ function renderRows(){
   updatePdv();
 }
 function updatePdv(){
-  const set = [...new Set(rows.map(r => r.p.trim()).filter(Boolean))];
+  const set = [...new Set(rows.map(r => r.p.trim()).concat(P.persos.map(p => p.n.trim())).filter(Boolean))];
   $("#pdv").innerHTML = set.map(p => '<option value="'+esc(p)+'">').join("");
 }
-$("#add").onclick = () => { rows.push(blank()); save(); renderRows(); const ins = document.querySelectorAll('#rows input[data-k="t"]'); ins[ins.length-1].focus(); };
-$("#clear").onclick = () => { if (confirm("Effacer tous les chapitres ? Enregistrez-les d'abord dans un fichier si vous voulez les garder.")) { rows = [blank(), blank(), blank()]; save(); renderRows(); } };
-$("#example").onclick = () => {
-  if (rows.some(r => r.t || r.l || r.e) && !confirm("Remplacer votre saisie par l'exemple ?")) return;
-  rows = [
-    {t:"L'arrivée",l:"3200",p:"Claire",e:"Claire revient dans la maison de son enfance après la mort de sa mère.",s:"2"},
-    {t:"Les cartons",l:"2900",p:"Claire",e:"Elle découvre une lettre adressée à un inconnu.",s:"3"},
-    {t:"Le notaire",l:"3100",p:"Claire",e:"Le notaire évoque un héritier qu'elle ne connaît pas.",s:"3"},
-    {t:"1983",l:"4100",p:"Hélène",e:"La mère, jeune, rencontre un homme au bal du village.",s:"2"},
-    {t:"Le village",l:"3000",p:"Claire",e:"Les voisins se taisent quand elle parle de la lettre.",s:"3"},
-    {t:"Marc",l:"2800",p:"Claire",e:"Elle retrouve son ami d'enfance, devenu gendarme.",s:"3"},
-    {t:"Les archives",l:"9800",p:"Claire",e:"Recherches à la mairie, longues descriptions des registres.",s:"3"},
-    {t:"Le carnet",l:"3300",p:"Claire",e:"Un carnet de sa mère révèle un enfant né en 1984.",s:"3"},
-    {t:"La ferme",l:"2700",p:"Claire",e:"Elle trouve la ferme où l'enfant aurait été placé.",s:"3"},
-    {t:"L'aveu",l:"3500",p:"Claire",e:"Le vieux fermier avoue avoir élevé l'enfant.",s:"5"},
-    {t:"Thomas",l:"3000",p:"Claire",e:"Claire rencontre son demi-frère.",s:"4"},
-    {t:"Le départ",l:"2200",p:"Claire",e:"Elle vend la maison et repart.",s:"2"}
-  ];
-  save(); renderRows();
-};
-$("#exp").onclick = () => { const b = new Blob([JSON.stringify(rows,null,1)],{type:"application/json"}); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "carte-structure.json"; a.click(); URL.revokeObjectURL(a.href); };
-$("#imp").onclick = () => $("#file").click();
-$("#file").onchange = e => { const f = e.target.files[0]; if(!f) return; const rd = new FileReader(); rd.onload = () => { try { const d = JSON.parse(rd.result); if (Array.isArray(d)) { rows = d.map(r => ({t:r.t||"",l:r.l||"",p:r.p||"",e:r.e||"",s:r.s||""})); save(); renderRows(); } } catch(err){ alert("Ce fichier n'a pas pu être lu."); } }; rd.readAsText(f); e.target.value=""; };
 
+/* ---------- Saisie des personnages et des liens ---------- */
+function renderPersos(){
+  $("#prows").innerHTML = P.persos.map((p,i) =>
+    '<tr><td><input type="text" data-pi="'+i+'" data-pk="n" value="'+esc(p.n)+'" aria-label="Nom du personnage '+(i+1)+'"></td>'+
+    '<td><select class="role" data-pi="'+i+'" data-pk="r" aria-label="Rôle du personnage '+(i+1)+'"><option value="">—</option>'+ROLES.map(r=>'<option value="'+r[0]+'"'+(p.r===r[0]?' selected':'')+'>'+r[1]+'</option>').join("")+'</select></td>'+
+    '<td><input type="text" data-pi="'+i+'" data-pk="d" value="'+esc(p.d)+'" aria-label="Le personnage '+(i+1)+' en une phrase"></td>'+
+    '<td><button class="del" type="button" data-pdel="'+i+'" title="Supprimer ce personnage" aria-label="Supprimer le personnage '+(i+1)+'">×</button></td></tr>').join("");
+  document.querySelectorAll("#prows [data-pk]").forEach(el => el.addEventListener("input", () => {
+    P.persos[+el.dataset.pi][el.dataset.pk] = el.value; saveP();
+    if (el.dataset.pk === "n") { renderLiens(); updatePdv(); }
+  }));
+  document.querySelectorAll("#prows [data-pdel]").forEach(b => b.onclick = () => {
+    const gone = P.persos[+b.dataset.pdel].id;
+    P.persos.splice(+b.dataset.pdel,1);
+    P.liens = P.liens.filter(l => l.a !== gone && l.b !== gone);
+    if (!P.persos.length) P.persos.push(blankP());
+    saveP(); renderPersos(); renderLiens(); updatePdv();
+  });
+}
+function whoOptions(sel){
+  return '<option value="">—</option>' + P.persos.filter(p => p.n.trim()).map(p => '<option value="'+p.id+'"'+(p.id===sel?' selected':'')+'>'+esc(p.n.trim())+'</option>').join("");
+}
+function renderLiens(){
+  $("#lrows").innerHTML = P.liens.map((l,i) =>
+    '<tr><td><select class="who" data-li="'+i+'" data-lk="a" aria-label="Premier personnage du lien '+(i+1)+'">'+whoOptions(l.a)+'</select></td>'+
+    '<td><input type="text" data-li="'+i+'" data-lk="t" value="'+esc(l.t)+'" aria-label="Nature du lien '+(i+1)+'"></td>'+
+    '<td><select class="who" data-li="'+i+'" data-lk="b" aria-label="Second personnage du lien '+(i+1)+'">'+whoOptions(l.b)+'</select></td>'+
+    '<td><button class="del" type="button" data-ldel="'+i+'" title="Supprimer ce lien" aria-label="Supprimer le lien '+(i+1)+'">×</button></td></tr>').join("");
+  document.querySelectorAll("#lrows [data-lk]").forEach(el => el.addEventListener("input", () => { P.liens[+el.dataset.li][el.dataset.lk] = el.value; saveP(); }));
+  document.querySelectorAll("#lrows [data-ldel]").forEach(b => b.onclick = () => { P.liens.splice(+b.dataset.ldel,1); saveP(); renderLiens(); });
+}
+
+$("#add").onclick = () => { rows.push(blank()); save(); renderRows(); const ins = document.querySelectorAll('#rows input[data-k="t"]'); ins[ins.length-1].focus(); };
+$("#padd").onclick = () => { P.persos.push(blankP()); saveP(); renderPersos(); const ins = document.querySelectorAll('#prows input[data-pk="n"]'); ins[ins.length-1].focus(); };
+$("#ladd").onclick = () => { P.liens.push({a:"", b:"", t:""}); saveP(); renderLiens(); };
+$("#clear").onclick = () => {
+  if (!confirm(nb("Effacer les chapitres, les personnages et leurs liens ? Enregistrez-les d'abord dans un fichier si vous voulez les garder."))) return;
+  rows = [blank(), blank(), blank()]; P = {persos:[blankP(), blankP()], liens:[]};
+  save(); saveP(); renderAll();
+};
+$("#example").onclick = () => {
+  const used = rows.some(r => r.t || r.l || r.e) || P.persos.some(p => p.n);
+  if (used && !confirm(nb("Remplacer votre saisie par l'exemple ?"))) return;
+  rows = [
+    {t:"L'arrivée",l:"3200",p:"Claire",e:"Claire revient dans la maison de son enfance après la mort de sa mère.",c:"Claire",s:"2"},
+    {t:"Les cartons",l:"2900",p:"Claire",e:"Elle découvre une lettre adressée à un inconnu.",c:"Claire",s:"3"},
+    {t:"Le notaire",l:"3100",p:"Claire",e:"Le notaire évoque un héritier qu'elle ne connaît pas.",c:"Claire, Le notaire",s:"3"},
+    {t:"1983",l:"4100",p:"Hélène",e:"La mère, jeune, rencontre un homme au bal du village.",c:"Hélène, Lucien",s:"2"},
+    {t:"Le village",l:"3000",p:"Claire",e:"Les voisins se taisent quand elle parle de la lettre.",c:"Claire, Madame Roux",s:"3"},
+    {t:"Marc",l:"2800",p:"Claire",e:"Elle retrouve son ami d'enfance, devenu gendarme.",c:"Claire, Marc",s:"3"},
+    {t:"Les archives",l:"9800",p:"Claire",e:"Recherches à la mairie, longues descriptions des registres.",c:"Claire",s:"3"},
+    {t:"Le carnet",l:"3300",p:"Claire",e:"Un carnet de sa mère révèle un enfant né en 1984.",c:"Claire, Hélène",s:"3"},
+    {t:"La ferme",l:"2700",p:"Claire",e:"Elle trouve la ferme où l'enfant aurait été placé.",c:"Claire, Marc, Madame Roux",s:"3"},
+    {t:"L'aveu",l:"3500",p:"Claire",e:"Le vieux fermier avoue avoir élevé l'enfant.",c:"Claire, Le fermier, Marc",s:"5"},
+    {t:"Thomas",l:"3000",p:"Claire",e:"Claire rencontre son demi-frère.",c:"Claire, Thomas",s:"4"},
+    {t:"Le départ",l:"2200",p:"Claire",e:"Elle vend la maison et repart.",c:"Claire, Thomas, Marc",s:"2"}
+  ];
+  const id = {};
+  const pp = [
+    ["Claire","protagoniste","Une traductrice de quarante ans qui revient régler la succession de sa mère."],
+    ["Hélène","principal","La mère de Claire, dont on découvre la jeunesse et le secret."],
+    ["Thomas","principal","Le demi-frère dont Claire ignorait l'existence."],
+    ["Marc","secondaire","L'ami d'enfance de Claire, devenu gendarme du village."],
+    ["Lucien","secondaire","L'homme rencontré par Hélène au bal de 1983."],
+    ["Le fermier","secondaire","Le vieil homme qui a élevé Thomas."],
+    ["Le notaire","figurant",""],
+    ["Paul","secondaire","L'ex-mari de Claire."]
+  ];
+  P.persos = pp.map(([n,r,d]) => { const p = {id:uid(), n, r, d}; id[n] = p.id; return p; });
+  P.liens = [
+    ["Claire","fille de","Hélène"],["Claire","demi-sœur de","Thomas"],["Hélène","amante de","Lucien"],
+    ["Lucien","père de","Thomas"],["Le fermier","père adoptif de","Thomas"],["Marc","ami d'enfance de","Claire"],
+    ["Le notaire","notaire de","Claire"],["Paul","ex-mari de","Claire"]
+  ].map(([a,t,b]) => ({a:id[a], b:id[b], t}));
+  save(); saveP(); renderAll();
+};
+$("#exp").onclick = () => {
+  const out = {format:"carte-structure", version:2, chapitres:rows, personnages:P.persos, liens:P.liens};
+  const b = new Blob([JSON.stringify(out,null,1)],{type:"application/json"}); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "carte-structure.json"; a.click(); URL.revokeObjectURL(a.href);
+};
+$("#imp").onclick = () => $("#file").click();
+$("#file").onchange = e => {
+  const f = e.target.files[0]; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const d = JSON.parse(rd.result);
+      if (Array.isArray(d)) { rows = d.map(cleanRow); }
+      else if (d && Array.isArray(d.chapitres)) {
+        rows = d.chapitres.map(cleanRow);
+        P = {persos:(Array.isArray(d.personnages) ? d.personnages : []).map(cleanP), liens:Array.isArray(d.liens) ? d.liens : []};
+        if (!P.persos.length) P.persos = [blankP()];
+      } else throw new Error();
+      if (!rows.length) rows = [blank()];
+      save(); saveP(); renderAll();
+    } catch(err){ alert(nb("Ce fichier n'a pas pu être lu.")); }
+  };
+  rd.readAsText(f); e.target.value="";
+};
+function renderAll(){ renderRows(); renderPersos(); renderLiens(); updatePdv(); }
+
+/* ---------- Outils de rédaction ---------- */
 function median(a){ const s=[...a].sort((x,y)=>x-y); const m=Math.floor(s.length/2); return s.length%2?s[m]:(s[m-1]+s[m])/2; }
 function de(p){ return /^[aeiouyhàâéèêëîïôöûüAEIOUYHÀÂÉÈÊËÎÏÔÖÛÜ]/.test(p) ? "d'"+p : "de "+p; }
 function list(nums){ if(nums.length===1) return "le chapitre "+nums[0]; return "les chapitres "+nums.slice(0,-1).join(", ")+" et "+nums[nums.length-1]; }
+function joinNames(a){ return a.length < 2 ? (a[0]||"") : a.slice(0,-1).join(", ")+" et "+a[a.length-1]; }
+function longestGap(ch){ let gap=0, from=0; for (let k=1;k<ch.length;k++){ const g = ch[k]-ch[k-1]-1; if (g>gap){gap=g; from=ch[k-1];} } return {gap, from}; }
+const cut = (s,n) => s.length > n ? s.slice(0,n-1)+"…" : s;
 
+/* ---------- Carte des liens ---------- */
+function drawMap(persos, links){
+  const VW = 960, VH = 600, cx = 480, cy = 300, R1x = 250, R1y = 150, R2x = 395, R2y = 225;
+  const pos = new Map();
+  const center = persos.filter(p => p.r === "protagoniste");
+  const ring1 = persos.filter(p => p.r === "antagoniste" || p.r === "principal");
+  const ring2 = persos.filter(p => !MAIN.includes(p.r));
+  if (center.length === 1) pos.set(center[0].id, {x:cx, y:cy, c:true});
+  else center.forEach((p,i) => { const a = -Math.PI/2 + i*2*Math.PI/center.length; pos.set(p.id, {x:cx+95*Math.cos(a), y:cy+60*Math.sin(a), c:true}); });
+  ring1.forEach((p,i) => { const a = -Math.PI/2 + (i+0.5)*2*Math.PI/ring1.length; pos.set(p.id, {x:cx+R1x*Math.cos(a), y:cy+R1y*Math.sin(a), a}); });
+  const neighbours = id => links.filter(l => l.a===id || l.b===id).map(l => l.a===id ? l.b : l.a);
+  ring2.forEach(p => {
+    let sx = 0, sy = 0, k = 0;
+    neighbours(p.id).forEach(o => { const q = pos.get(o); if (q && q.a !== undefined) { sx += Math.cos(q.a); sy += Math.sin(q.a); k++; } });
+    p._pref = k ? Math.atan2(sy, sx) : null;
+  });
+  const withPref = ring2.filter(p => p._pref !== null).sort((x,y) => ((x._pref+2.5*Math.PI)%(2*Math.PI)) - ((y._pref+2.5*Math.PI)%(2*Math.PI)));
+  const ordered = withPref.concat(ring2.filter(p => p._pref === null));
+  const start = withPref.length ? withPref[0]._pref : -Math.PI/2 + Math.PI/Math.max(ordered.length,1);
+  ordered.forEach((p,i) => {
+    const a = start + i*2*Math.PI/ordered.length;
+    const st = ordered.length > 14 ? (i%2 ? -28 : 22) : 0;
+    pos.set(p.id, {x:cx+(R2x+st)*Math.cos(a), y:cy+(R2y+st*0.6)*Math.sin(a), a});
+  });
+  const box = p => { const w = Math.max(70, Math.min(150, Math.max(cut(p.n,18).length*7.4 + 22, roleOf(p).label.length*7.2 + 18))); return {w, h:36}; };
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  persos.forEach(p => { const q = pos.get(p.id); if (!q) return; const {w,h} = box(p); x0 = Math.min(x0, q.x-w/2); x1 = Math.max(x1, q.x+w/2); y0 = Math.min(y0, q.y-h/2); y1 = Math.max(y1, q.y+h/2); });
+  const m = 14, vx = x0-m, vy = y0-m, vw = x1-x0+2*m, vh = y1-y0+2*m;
+  let s = '<svg viewBox="'+vx+' '+vy+' '+vw+' '+vh+'" width="100%" style="max-width:'+Math.round(vw)+'px" role="img" aria-label="Carte des liens entre personnages">';
+  s += '<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9E9488"/></marker></defs>';
+  const pairCount = {};
+  links.forEach(l => {
+    const A = pos.get(l.a), B = pos.get(l.b); if (!A || !B) return;
+    const key = [l.a,l.b].sort().join("|"); const k = pairCount[key] = (pairCount[key]||0) + 1;
+    const pa = persos.find(p=>p.id===l.a), pb = persos.find(p=>p.id===l.b);
+    const bb = box(pb), dx = B.x-A.x, dy = B.y-A.y, tt = Math.min(dx ? (bb.w/2+3)/Math.abs(dx) : 1e9, dy ? (bb.h/2+3)/Math.abs(dy) : 1e9), ex = B.x - dx*tt, ey = B.y - dy*tt;
+    s += '<line x1="'+A.x+'" y1="'+A.y+'" x2="'+ex+'" y2="'+ey+'" stroke="#B9AFA3" stroke-width="1.3" marker-end="url(#fl)"><title>'+esc(pa.n+" : "+(l.t||"lien")+" "+pb.n)+'</title></line>';
+  });
+  const pairSeen = {};
+  links.forEach(l => {
+    const A = pos.get(l.a), B = pos.get(l.b); if (!A || !B || !l.t) return;
+    const key = [l.a,l.b].sort().join("|"); const k = pairSeen[key] = (pairSeen[key]||0) + 1;
+    const mx = (A.x+B.x)/2, my = (A.y+B.y)/2 + (k-1)*14;
+    const lab = cut(l.t, 26), w = lab.length*5.9 + 10;
+    s += '<rect x="'+(mx-w/2)+'" y="'+(my-9)+'" width="'+w+'" height="15" rx="3" fill="#FBF9F6" opacity=".93"/>';
+    s += '<text x="'+mx+'" y="'+(my+2)+'" font-size="10.5" text-anchor="middle" fill="#7C7065">'+esc(lab)+'</text>';
+  });
+  persos.forEach(p => {
+    const q = pos.get(p.id); if (!q) return;
+    const {w,h} = box(p), R = roleOf(p);
+    s += '<g><title>'+esc(p.n+" ("+R.label.toLowerCase()+")"+(p.d?" : "+p.d:""))+'</title>';
+    s += '<rect x="'+(q.x-w/2)+'" y="'+(q.y-h/2)+'" width="'+w+'" height="'+h+'" rx="6" fill="#fff" stroke="'+R.color+'" stroke-width="'+(q.c?2.6:1.6)+'"/>';
+    s += '<text x="'+q.x+'" y="'+(q.y-2)+'" font-size="13" font-weight="600" text-anchor="middle" fill="#2B2622">'+esc(cut(p.n,18))+'</text>';
+    s += '<text x="'+q.x+'" y="'+(q.y+12)+'" font-size="9.5" letter-spacing=".06em" text-anchor="middle" fill="'+R.color+'">'+esc(R.label.toUpperCase())+'</text></g>';
+  });
+  return s + '</svg>';
+}
+
+/* ---------- Dessin de la carte ---------- */
 function draw(){
-  const data = rows.map((r,i) => ({n:i+1, t:r.t.trim(), l:parseFloat(r.l)||0, p:r.p.trim(), e:r.e.trim(), s:parseInt(r.s)||0}))
-                   .filter(d => d.t || d.l || d.p || d.e || d.s);
-  if (data.length < 3) { alert("Renseignez au moins trois chapitres pour dessiner la carte."); return; }
+  const data = rows.map((r,i) => ({n:i+1, t:r.t.trim(), l:parseFloat(r.l)||0, p:r.p.trim(), e:r.e.trim(), c:r.c.trim(), s:parseInt(r.s)||0}))
+                   .filter(d => d.t || d.l || d.p || d.e || d.c || d.s);
+  if (data.length < 3) { alert(nb("Renseignez au moins trois chapitres pour dessiner la carte.")); return; }
   data.forEach((d,i) => d.n = i+1);
   const N = data.length, W = Math.max(640, N*34 + 60), H = 170, pad = 40, bw = (W - pad - 10)/N;
   const total = data.reduce((a,d)=>a+d.l,0);
   const pdvs = [...new Set(data.map(d=>d.p).filter(Boolean))];
   const col = p => COLORS[pdvs.indexOf(p) % COLORS.length] || "#BBB";
-  $("#resume").textContent = N+" chapitres"+(total?", longueur totale de "+total.toLocaleString("fr-FR"):"")+(pdvs.length?", "+pdvs.length+" point"+(pdvs.length>1?"s":"")+" de vue":"")+".";
+
+  /* Personnages : présence et liens */
+  const persos = P.persos.filter(p => p.n.trim()).map(p => ({...p, n:p.n.trim(), d:(p.d||"").trim(), key:norm(p.n)}));
+  const byKey = new Map(persos.map(p => [p.key, p]));
+  const pres = new Map(persos.map(p => [p.id, new Set()])), povs = new Map(persos.map(p => [p.id, new Set()]));
+  const unknown = new Map();
+  data.forEach(d => {
+    (d.c ? d.c.split(/[,;]/) : []).map(x => x.trim()).filter(Boolean).forEach(nm => {
+      const p = byKey.get(norm(nm));
+      if (p) pres.get(p.id).add(d.n);
+      else { const k = norm(nm); if (!unknown.has(k)) unknown.set(k, {nm, ch:new Set()}); unknown.get(k).ch.add(d.n); }
+    });
+    if (d.p) { const p = byKey.get(norm(d.p)); if (p) { pres.get(p.id).add(d.n); povs.get(p.id).add(d.n); } }
+  });
+  const chOf = id => [...pres.get(id)].sort((a,b)=>a-b);
+  const hasPresence = persos.some(p => pres.get(p.id).size > 0);
+  const ids = new Set(persos.map(p => p.id));
+  const links = P.liens.filter(l => ids.has(l.a) && ids.has(l.b) && l.a !== l.b);
+
+  $("#resume").textContent = nb(N+" chapitres"+(total?", longueur totale de "+total.toLocaleString("fr-FR"):"")+(pdvs.length?", "+pdvs.length+" point"+(pdvs.length>1?"s":"")+" de vue":"")+(persos.length?", "+persos.length+" personnage"+(persos.length>1?"s":""):"")+".");
 
   // Longueur
   const maxL = Math.max(...data.map(d=>d.l),1);
@@ -205,7 +435,39 @@ function draw(){
   s += '</svg>';
   $("#c-tens").innerHTML = valid.length ? s : '<p class="note">Aucune tension renseignée.</p>';
 
-  // Observations
+  // Présence des personnages
+  const sorted = [...persos].sort((a,b) => roleOf(a).rank - roleOf(b).rank || ((chOf(a.id)[0]||999) - (chOf(b.id)[0]||999)) || a.n.localeCompare(b.n,"fr"));
+  $("#b-pers").hidden = !persos.length;
+  $("#b-pres").hidden = !hasPresence;
+  if (hasPresence) {
+    const lw = 120, cw = Math.max(18, Math.min(34, (W - lw - 10)/N)), rh = 22, W2 = lw + N*cw + 10;
+    s = '<svg width="'+W2+'" height="'+(sorted.length*rh+28)+'" role="img" aria-label="Présence des personnages par chapitre">';
+    sorted.forEach((p,j) => {
+      const y = 4 + j*rh, R = roleOf(p);
+      s += '<rect x="0" y="'+(y+5)+'" width="8" height="8" rx="2" fill="'+R.color+'"/>';
+      s += '<text x="13" y="'+(y+13)+'" font-size="12" fill="#2B2622"><title>'+esc(p.n)+'</title>'+esc(cut(p.n,15))+'</text>';
+      data.forEach((d,i) => {
+        const x = lw + i*cw + 2, here = pres.get(p.id).has(d.n), pov = povs.get(p.id).has(d.n);
+        s += '<rect x="'+x+'" y="'+y+'" width="'+(cw-4)+'" height="16" rx="2" fill="'+(here?R.color:"#EFE9E1")+'"'+(here?' opacity=".88"':'')+(pov?' stroke="#2B2622" stroke-width="2"':'')+'><title>Chapitre '+d.n+' : '+esc(p.n)+(here?(pov?" (point de vue)":" (présent)"):" (absent)")+'</title></rect>';
+      });
+    });
+    data.forEach((d,i) => s += '<text x="'+(lw+i*cw+cw/2)+'" y="'+(sorted.length*rh+20)+'" font-size="11" text-anchor="middle" fill="#7C7065">'+d.n+'</text>');
+    $("#c-pres").innerHTML = s + '</svg>';
+    const rolesUsed = [...new Set(sorted.map(p => roleOf(p)))];
+    $("#leg-pres").innerHTML = rolesUsed.map(R => '<span><i style="background:'+R.color+'"></i>'+esc(R.label)+'</span>').join("") + '<span><i class="pov"></i>chapitre raconté de son point de vue</span>';
+  }
+  $("#b-map").hidden = !links.length;
+  if (links.length) {
+    $("#c-map").innerHTML = drawMap(sorted, links);
+    const rolesUsed = [...new Set(sorted.map(p => roleOf(p)))];
+    $("#leg-map").innerHTML = rolesUsed.map(R => '<span><i style="background:'+R.color+'"></i>'+esc(R.label)+'</span>').join("");
+  }
+  const miss = [];
+  if (persos.length && !hasPresence) miss.push("la colonne « Personnages présents » de vos chapitres");
+  if (persos.length >= 2 && !links.length) miss.push("leurs liens");
+  $("#n-pers").textContent = miss.length ? nb("Pour compléter cette partie de la carte, renseignez "+miss.join(" et ")+".") : "";
+
+  /* ---------- Observations ---------- */
   const obs = [];
   const longs = data.filter(d=>d.l>0);
   if (longs.length >= 4) {
@@ -217,8 +479,7 @@ function draw(){
   pdvs.forEach(p => {
     const idx = data.filter(d=>d.p===p).map(d=>d.n);
     if (idx.length >= 2) {
-      let gap = 0, from = 0;
-      for (let k=1;k<idx.length;k++){ const g = idx[k]-idx[k-1]-1; if (g>gap){gap=g; from=idx[k-1];} }
+      const {gap, from} = longestGap(idx);
       if (gap >= Math.max(4, Math.round(N/4))) obs.push("Le point de vue "+de(p)+" disparaît pendant "+gap+" chapitres consécutifs, du chapitre "+(from+1)+" au chapitre "+(from+gap)+".");
     }
     if (idx.length === 1 && pdvs.length > 1) obs.push("Le point de vue "+de(p)+" n'apparaît que dans le chapitre "+idx[0]+".");
@@ -241,14 +502,62 @@ function draw(){
   }
   const sansEv = data.filter(d=>!d.e).map(d=>d.n);
   if (sansEv.length) obs.push("Vous n'avez pas résumé d'événement principal pour "+list(sansEv)+". Un chapitre difficile à résumer en une phrase mérite souvent d'être relu.");
-  $("#obs").innerHTML = obs.length ? obs.map(o=>'<li>'+esc(o)+'</li>').join("") : '<li>Rien de marquant dans les longueurs, les points de vue et la tension que vous avez indiqués.</li>';
 
+  // Personnages
+  if (persos.length) {
+    const protag = persos.filter(p => p.r === "protagoniste");
+    if (persos.length >= 2 && !protag.length) obs.push("Aucun personnage n'est désigné comme protagoniste dans votre liste.");
+    if (hasPresence) {
+      const ghosts = sorted.filter(p => !pres.get(p.id).size).map(p => p.n);
+      if (ghosts.length) obs.push(joinNames(ghosts)+(ghosts.length>1?" n'apparaissent":" n'apparaît")+" dans aucun chapitre.");
+      const unk = [...unknown.values()];
+      if (unk.length) obs.push((unk.length>1?"Des noms figurent dans vos chapitres sans figurer":"Un nom figure dans vos chapitres sans figurer")+" dans votre liste de personnages : "+unk.map(u => u.nm+" ("+list([...u.ch].sort((a,b)=>a-b))+")").join(", ")+".");
+      const gapMin = Math.max(4, Math.round(N/4));
+      sorted.forEach(p => {
+        const ch = chOf(p.id); if (!ch.length || !MAIN.includes(p.r)) return;
+        const who = p.n+", "+ROLEWORD[p.r]+",";
+        if (p.r === "protagoniste") {
+          const missing = N - ch.length;
+          if (missing >= Math.max(2, Math.ceil(N/4))) obs.push(who+" n'apparaît pas dans "+missing+" chapitres sur "+N+".");
+        }
+        if (p.r !== "protagoniste" && ch.length === 1 && N >= 6) obs.push(who+" n'apparaît que dans le chapitre "+ch[0]+".");
+        else if ((p.r === "antagoniste" && ch[0] > Math.ceil(N/3)) || (p.r === "principal" && ch[0] > Math.ceil(N/2))) obs.push(who+" n'apparaît qu'à partir du chapitre "+ch[0]+".");
+        const {gap, from} = longestGap(ch);
+        if (gap >= gapMin) obs.push(who+" disparaît pendant "+gap+" chapitres consécutifs, du chapitre "+(from+1)+" au chapitre "+(from+gap)+".");
+      });
+      if (protag.length) {
+        const ref = Math.max(...protag.map(p => pres.get(p.id).size));
+        sorted.filter(p => p.r === "secondaire" || p.r === "figurant").forEach(p => {
+          const k = pres.get(p.id).size;
+          if (ref && k > ref) obs.push(p.n+", "+ROLEWORD[p.r]+", apparaît dans plus de chapitres ("+k+") que "+(protag.length>1?"les protagonistes":"le protagoniste")+" ("+ref+").");
+        });
+      }
+      const firsts = {};
+      persos.forEach(p => { const ch = chOf(p.id); if (ch.length) firsts[ch[0]] = (firsts[ch[0]]||0) + 1; });
+      Object.entries(firsts).forEach(([n,k]) => { if (k >= 5) obs.push("Le chapitre "+n+" fait apparaître "+k+" personnages pour la première fois."); });
+    }
+    if (links.length) {
+      const alone = sorted.filter(p => MAIN.includes(p.r) && !links.some(l => l.a===p.id || l.b===p.id)).map(p => p.n);
+      if (alone.length) obs.push("Aucun lien n'est indiqué pour "+joinNames(alone)+".");
+    }
+    const noDesc = sorted.filter(p => MAIN.includes(p.r) && !p.d).map(p => p.n);
+    if (noDesc.length) obs.push("Vous n'avez pas présenté en une phrase "+joinNames(noDesc)+". Un personnage important difficile à présenter en une phrase mérite souvent qu'on s'y arrête.");
+  }
+
+  $("#obs").innerHTML = obs.length ? obs.map(o=>'<li>'+esc(nb(o))+'</li>').join("") : '<li>'+esc(nb("Rien de marquant dans les éléments que vous avez indiqués."))+'</li>';
   $("#saisie").hidden = true; $("#carte").hidden = false; window.scrollTo({top:0, behavior:"smooth"});
 }
 $("#draw").onclick = draw;
 $("#back").onclick = () => { $("#carte").hidden = true; $("#saisie").hidden = false; window.scrollTo({top:0, behavior:"smooth"}); };
 $("#print").onclick = () => window.print();
-renderRows();
+
+/* Espaces insécables dans les textes de la page */
+(function(){
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  const ns = []; while (w.nextNode()) ns.push(w.currentNode);
+  ns.forEach(n => { const v = nb(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; });
+})();
+renderAll();
 </script>
 </body>
 </html>
